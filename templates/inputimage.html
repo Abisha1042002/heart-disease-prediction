@@ -1,0 +1,80 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Title</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        div.second {
+      opacity: 0.9;
+      background: rgb(36,14,0);
+    background: linear-gradient(90deg, rgba(36,14,0,0.26094187675070024) 0%, rgba(121,9,34,0.5382528011204482) 35%, rgba(0,245,255,1) 100%);
+
+    }
+
+    </style>
+    </head>
+    <body background="static/images/3.jpg" >
+    <h1 class="bg-danger text-white text-center">HEART DISEASE PREDICTION USING RETINA IMAGES</h1>
+
+     <form  method = "POST"
+             enctype = "multipart/form-data">
+    <div class="p-5" style="
+            height: 100%;
+            width: 100%;
+            ">     <nav class="navbar navbar-expand-sm bg-dark navbar-dark ">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="{{ url_for('home') }}">Home</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="collapsibleNavbar">
+          <ul class="navbar-nav justify-content-end">
+            <li class="nav-item">
+              <a class="nav-link bg-success text-white" href="{{ url_for('inputimage') }}">Input Image</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link bg-info text-white" href="{{ url_for('preprocess') }}">Preprocess</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link bg-danger text-white" href="{{ url_for('segmentation') }}">Segmentation</a>
+            </li>
+              <li class="nav-item">
+              <a class="nav-link bg-warning text-white" href="{{ url_for('features') }}">Feature Extraction</a>
+            </li>
+              <li class="nav-item">
+              <a class="nav-link bg-primary text-white" href="{{ url_for('classification') }}">Classification</a>
+            </li>
+    <li class="nav-item">
+              <a class="nav-link bg-primary text-white" href="{{ url_for('comparison') }}">Performance</a>
+            </li>
+
+          </ul>
+        </div>
+      </div>
+    </nav>
+         <br>
+         <br>
+         <div class="container second">
+             <h1 class="text-center">Select Image</h1>
+             <br>
+             <input type="file" class="form-control" id="file"  name="file">
+             <br>
+             <div class="text-center">
+             <button type="submit" formaction="{{ url_for('inputimage') }}" class="btn btn-warning">Submit</button>
+                 </div>
+             <br>
+             <img src="static/images/{{ msg }}"  width="400px" height="400px" alt="{{ msg }}">
+
+       <div class="d-grid gap-2 d-md-flex justify-content-md-end ">
+
+      <button class="btn btn-primary btn-lg" formaction="{{ url_for('preprocess') }}" type="submit">Next</button>
+    </div>
+         </div>
+
+     </div>
+
+        </form>
+    </body>
+    </html>
